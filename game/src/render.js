@@ -4,7 +4,7 @@
 // picture.
 
 import {
-  BED_H, BED_W, BEDS, COLORS, CROPS, CROP_KEYS, DAYS_PER_SEASON, FIELD, SEASONS,
+  BED_H, BED_W, BEDS, COLORS, CROPS, CROP_KEYS, DAYS_PER_SEASON, FIELD, PEST_SECONDS, SEASONS,
 } from './config.js';
 import { stageOf } from './world.js';
 
@@ -139,8 +139,17 @@ function drawBed(g, s, bed, i) {
   }
   const stage = stageOf(bed);
   if (bed.crop !== null) drawCrop(g, bed, x, y, stage, s.time);
+  if (bed.crop !== null && !bed.pest && stage >= 1 && stage <= 3) {
+    // Growth you can watch: a slim bar along the bed's top edge fills
+    // with the crop, so progress shows between growth stages too.
+    g.roundRect(x - BED_W / 2 + 12, y - BED_H / 2 + 6, BED_W - 24, 5, 2.5, '#00000055');
+    g.roundRect(x - BED_W / 2 + 12, y - BED_H / 2 + 6, (BED_W - 24) * bed.growth, 5, 2.5, COLORS.accent);
+  }
   if (bed.crop !== null) {
-    g.text(x, y + BED_H / 2 - 11, CROPS[bed.crop].name, 11.5, 700, '#3c2a18', 'center', 0.85);
+    // Cream on dark soil stays readable at a glance; gold when this
+    // crop loves the current season and grows half again as fast.
+    const inSeason = CROPS[bed.crop].loves === SEASONS[s.seasonIdx].name;
+    g.text(x, y + BED_H / 2 - 11, CROPS[bed.crop].name, 11.5, 700, inSeason ? COLORS.gold : '#f7e8c8', 'center', 0.95);
     if (stage === 4) {
       g.text(x, y - BED_H / 2 + 12, 'SIAP PANEN', 11, 800, '#8a6100', 'center');
     } else if (bed.moisture < 0.25) {
@@ -157,7 +166,7 @@ function drawCrop(g, bed, x, y, stage, time) {
   const crop = CROPS[bed.crop];
   const base = y + 16;
   if (stage === 1) {
-    for (const dx of [-16, 0, 16]) g.ellipse(x + dx, base - 2, 4, 2.5, '#3a2a16');
+    for (const dx of [-16, 0, 16]) g.ellipse(x + dx, base - 2, 4.5, 3, '#c9a86a');
     return;
   }
   if (stage === 2) {
@@ -219,7 +228,7 @@ function drawPest(g, bed, x, y, time) {
   g.circle(x + BED_W / 2 - 16, y - BED_H / 2 + 14, 11 * pulse, COLORS.danger);
   g.text(x + BED_W / 2 - 16, y - BED_H / 2 + 14, '!', 15, 800, '#ffffff', 'center');
   // Patience bar.
-  const left = Math.max(0, bed.pest.t / 9);
+  const left = Math.max(0, bed.pest.t / PEST_SECONDS);
   g.roundRect(x - 26, y - BED_H / 2 + 6, 52, 6, 3, '#00000055');
   g.roundRect(x - 26, y - BED_H / 2 + 6, 52 * left, 6, 3, COLORS.danger);
 }

@@ -134,6 +134,7 @@ export class World {
     }
     bed.moisture = 1;
     this.gardenerGo(i, 'water');
+    this.popup(BEDS[i].x, BEDS[i].y - 40, 'Disiram!', '#4db2ff');
   }
 
   sellAll() {

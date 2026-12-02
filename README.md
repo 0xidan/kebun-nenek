@@ -26,9 +26,11 @@ One click does what the bed needs:
 Keys **1–4** (or a click on a packet) pick the seed; the **+** button
 on a packet buys one more seed. **JUAL PANEN** at the stall sells the
 whole harvest. Each crop passes four stages — seed, sprout, growing,
-ripe — and loves one season, growing half again as fast in it: cabai
-in SEMI, tomat in KEMARAU, wortel in GUGUR, kubis in HUJAN (when the
-rain waters everything for free). A season is 7 days, shown on the
+ripe — and a slim gold bar along the bed's top edge fills as it grows,
+so progress shows between stages too. Each crop loves one season and
+grows half again as fast in it — its name on the bed turns gold that
+season: cabai in SEMI, tomat in KEMARAU, wortel in GUGUR, kubis in
+HUJAN (when the rain waters everything for free). A season is 7 days, shown on the
 calendar strip across the top, and ends with a summary card — and a
 gift of seeds for the season coming next.
 
